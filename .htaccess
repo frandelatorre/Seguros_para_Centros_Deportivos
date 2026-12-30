@@ -13,8 +13,8 @@ Options -Indexes
   </FilesMatch>
 </IfModule>
 # Agentes de IA: si piden «Accept: text/markdown», se sirve la versión .md de la misma página
-AddType text/markdown .md
-AddCharset utf-8 .md .txt
+AddType "text/markdown; charset=utf-8" .md
+AddType "text/plain; charset=utf-8" .txt
 <IfModule mod_rewrite.c>
   # El README es documentación interna
   RewriteRule ^README\.md$ - [R=404,L]
@@ -27,6 +27,7 @@ AddCharset utf-8 .md .txt
   # La misma dirección tiene dos formatos: que las cachés no los mezclen
   <FilesMatch "\.(html|md)$">
     Header append Vary Accept
-    Header set Link "<https://entrenaseguro.es/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <https://entrenaseguro.es/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+    # Sin comillas internas: Hostinger (LiteSpeed) deja las barras de escape en la cabecera
+    Header set Link "<https://entrenaseguro.es/llms.txt>; rel=describedby, <https://entrenaseguro.es/sitemap.xml>; rel=sitemap"
   </FilesMatch>
 </IfModule>

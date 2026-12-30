@@ -44,7 +44,7 @@ El formulario lee la respuesta JSON del script (Apps Script la sirve con `Access
 
 - `robots.txt`: todo permitido, con `Content-Signal` (buscar y citar sí, entrenar no).
 - `llms.txt` y un `.md` por página. `.htaccess` sirve el `.md` a quien pide `Accept: text/markdown` y añade la cabecera `Link`.
-- **Los `.md` y el JSON-LD no se editan a mano:** se generan del HTML. Tras cambiar una página, ejecutar desde la raíz del proyecto `node mantenimiento/agentes/generar.mjs` (fuera del repositorio; con `--comprobar` solo avisa).
+- **Los `.md`, el JSON-LD y `sitemap.xml` no se editan a mano:** se generan del HTML. El `lastmod` es la fecha del último cambio de contenido de cada página. Tras cambiar una página, ejecutar desde la raíz del proyecto `node mantenimiento/agentes/generar.mjs` (fuera del repositorio; con `--comprobar` solo avisa).
 - `js/agentes.js`: herramientas WebMCP. Leen páginas o rellenan comunidad, tipo de centro y mes; nunca marcan consentimientos ni envían.
 - Sin `sameAs` (no hay perfiles públicos) ni MCP Server Card (no hay servidor MCP). Añadirlos solo cuando existan.
 

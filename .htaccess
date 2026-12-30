@@ -12,3 +12,21 @@ Options -Indexes
     Header set X-Robots-Tag "noindex"
   </FilesMatch>
 </IfModule>
+# Agentes de IA: si piden «Accept: text/markdown», se sirve la versión .md de la misma página
+AddType text/markdown .md
+AddCharset utf-8 .md .txt
+<IfModule mod_rewrite.c>
+  # El README es documentación interna
+  RewriteRule ^README\.md$ - [R=404,L]
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^$ index.md [L]
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^(index|box|gimnasio|estudio|club|sobre-nosotros|contacto|aviso-legal|privacidad|cookies)\.html$ $1.md [L]
+</IfModule>
+<IfModule mod_headers.c>
+  # La misma dirección tiene dos formatos: que las cachés no los mezclen
+  <FilesMatch "\.(html|md)$">
+    Header append Vary Accept
+    Header set Link "<https://entrenaseguro.es/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <https://entrenaseguro.es/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+  </FilesMatch>
+</IfModule>

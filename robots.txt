@@ -1,4 +1,6 @@
+# Los buscadores y asistentes pueden leer y citar la web; no se autoriza usarla para entrenar modelos.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://entrenaseguro.es/sitemap.xml

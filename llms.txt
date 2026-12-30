@@ -1,0 +1,24 @@
+# Entrena Seguro
+
+> Web en español que explica qué exige la ley en España al seguro de un centro deportivo, con la norma citada, y que a quien lo pide le pone en contacto con un mediador de seguros inscrito en la DGSFP.
+
+Entrena Seguro no es aseguradora ni mediador de seguros: no vende seguros, no da presupuestos y no asesora. El contenido es información general elaborada a partir del texto oficial de cada norma, consultado entre el 23/09 y el 02/10/2026; puede quedar desactualizado si la norma cambia. La guía con todas las comunidades autónomas es gratis y se pide en el formulario de la portada.
+
+## Por tipo de centro
+
+- [Portada](https://entrenaseguro.es/index.md): resumen, cómo funciona y preguntas frecuentes
+- [Boxes de CrossFit y funcional](https://entrenaseguro.es/box.md): riesgos habituales y qué exige la ley, con Madrid y Andalucía como ejemplos
+- [Gimnasios](https://entrenaseguro.es/gimnasio.md): riesgos habituales y qué exige la ley a un gimnasio
+- [Estudios de pilates, yoga y boutique](https://entrenaseguro.es/estudio.md): riesgos habituales y qué exige la ley a un estudio
+- [Clubes y entrenadores](https://entrenaseguro.es/club.md): qué exige la ley a un club o a un entrenador que trabaja por su cuenta
+
+## Quiénes somos
+
+- [Sobre nosotros](https://entrenaseguro.es/sobre-nosotros.md): qué es, qué no es y cómo gana dinero
+- [Contacto](https://entrenaseguro.es/contacto.md): info@entrenaseguro.es
+
+## Optional
+
+- [Aviso legal](https://entrenaseguro.es/aviso-legal.md)
+- [Privacidad](https://entrenaseguro.es/privacidad.md)
+- [Cookies](https://entrenaseguro.es/cookies.md)

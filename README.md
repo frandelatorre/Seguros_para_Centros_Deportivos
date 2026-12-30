@@ -10,6 +10,7 @@ Web estática (HTML + CSS + JS mínimo), sin build ni dependencias. Informa de l
 | `gimnasio.html`, `estudio.html`, `club.html` | Landings de gimnasios, estudios de pilates/yoga/boutique y clubes/entrenadores, con la misma estructura que `box.html`. Cada una rellena `pagina` y el tipo de centro. |
 | `box.html` | Landing de boxes: riesgos habituales, qué exige la ley (todas las comunidades) y formulario. **Destino de emails en frío, Instagram y anuncios.** |
 | `privacidad.html`, `aviso-legal.html`, `cookies.html` | Textos legales (titular: Francisco de la Torre Rodríguez) |
+| `sobre-nosotros.html`, `contacto.html` | Qué es el proyecto y cómo contactar; enlazadas en el pie de todas las páginas |
 | `emails.html` | Confirmar la serie de emails (`?confirmar=`) o darse de baja (`?baja=`); enlazada desde los emails |
 | `guia/entrena-seguro-guia-centros-deportivos-v2.pdf` | La guía que se envía por email (todas las comunidades). La antigua `guia-boxes-madrid-andalucia.pdf` se mantiene porque los emails ya enviados la enlazan |
 | `guia-boxes.html`, `guia-boxes-contenido.html`, `diagnostico.html`, `privacidad-guia.html` | Páginas retiradas: redirigen a las nuevas. Se pueden borrar cuando nadie las enlace |
@@ -38,6 +39,14 @@ El formulario lee la respuesta JSON del script (Apps Script la sirve con `Access
 - [x] `.htaccess` sin `X-Robots-Tag`; redirección 301 de `www` a `entrenaseguro.es`.
 - [x] `sitemap.xml` con las 5 páginas de contenido (añadir las legales cuando se indexen).
 - [ ] Revisar la checklist de las reglas de copy página por página.
+
+## Agentes de IA
+
+- `robots.txt`: todo permitido, con `Content-Signal` (buscar y citar sí, entrenar no).
+- `llms.txt` y un `.md` por página. `.htaccess` sirve el `.md` a quien pide `Accept: text/markdown` y añade la cabecera `Link`.
+- **Los `.md` y el JSON-LD no se editan a mano:** se generan del HTML. Tras cambiar una página, ejecutar desde la raíz del proyecto `node mantenimiento/agentes/generar.mjs` (fuera del repositorio; con `--comprobar` solo avisa).
+- `js/agentes.js`: herramientas WebMCP. Leen páginas o rellenan comunidad, tipo de centro y mes; nunca marcan consentimientos ni envían.
+- Sin `sameAs` (no hay perfiles públicos) ni MCP Server Card (no hay servidor MCP). Añadirlos solo cuando existan.
 
 ## Caché del CDN de Hostinger
 
